@@ -97,14 +97,14 @@ export const TimeZone = () => {
     <div className="flex flex-col items-center justify-center min-h-[300px] bg-clock-background rounded-lg shadow-lg p-8">
       <h2 className="text-2xl font-bold mb-6 text-clock-display">World Clock</h2>
       
-      <div className="flex gap-2 mb-4 w-full max-w-md">
+      <div className="flex w-full flex-col sm:flex-row gap-2 mb-4 max-w-md">
         <Popover open={open} onOpenChange={setOpen}>
           <PopoverTrigger asChild>
             <Input
               placeholder="Add timezone (e.g., America/Toronto)"
               value={customTimezone}
               onChange={(e) => setCustomTimezone(e.target.value)}
-              className="flex-1"
+              className="flex-1 w-full"
             />
           </PopoverTrigger>
           <PopoverContent className="p-0" align="start">
@@ -132,11 +132,11 @@ export const TimeZone = () => {
             </Command>
           </PopoverContent>
         </Popover>
-        <Button onClick={() => addCustomTimezone()}>Add</Button>
+        <Button onClick={() => addCustomTimezone()} className="w-full sm:w-auto mt-2 sm:mt-0">Add</Button>
       </div>
 
       <Select value={selectedZone} onValueChange={setSelectedZone}>
-        <SelectTrigger className="w-48 mb-4">
+        <SelectTrigger className="w-full sm:w-48 mb-4">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
@@ -148,7 +148,7 @@ export const TimeZone = () => {
         </SelectContent>
       </Select>
       
-      <div className="text-5xl font-mono text-clock-display">
+      <div className="text-3xl sm:text-5xl font-mono text-clock-display text-center">
         {formatTimeForZone(time, selectedZone)}
       </div>
       <div className="text-lg text-gray-600 mt-4">
