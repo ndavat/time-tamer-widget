@@ -49,20 +49,20 @@ export const Alarm = () => {
   return (
     <div className="flex flex-col items-center justify-center min-h-[300px] bg-clock-background rounded-lg shadow-lg p-8">
       <h2 className="text-2xl font-bold mb-6 text-clock-display">Set Alarm</h2>
-      <div className="flex gap-4 items-center">
+      <div className="flex w-full flex-col sm:flex-row gap-4 items-center">
         <Input
           type="time"
           value={alarmTime}
           onChange={(e) => setAlarmTime(e.target.value)}
-          className="text-xl p-4 w-48"
+          className="text-lg p-3 w-full sm:w-48"
           disabled={isSet}
         />
         {!isSet ? (
-          <Button onClick={handleSetAlarm} className="bg-blue-600 hover:bg-blue-700">
+          <Button onClick={handleSetAlarm} className="w-full sm:w-auto bg-blue-600 hover:bg-blue-700">
             Set Alarm
           </Button>
         ) : (
-          <Button onClick={handleCancelAlarm} variant="destructive">
+          <Button onClick={handleCancelAlarm} variant="destructive" className="w-full sm:w-auto">
             Cancel
           </Button>
         )}

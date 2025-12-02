@@ -38,18 +38,18 @@ export const Stopwatch = () => {
   return (
     <div className="flex flex-col items-center justify-center min-h-[300px] bg-clock-background rounded-lg shadow-lg p-8">
       <h2 className="text-2xl font-bold mb-6 text-clock-display">Stopwatch</h2>
-      <div className="text-6xl font-mono mb-8 text-clock-display">{formatTime(time)}</div>
-      <div className="flex gap-4 mb-8">
+      <div className="text-4xl sm:text-6xl font-mono mb-8 text-clock-display">{formatTime(time)}</div>
+      <div className="flex w-full flex-col sm:flex-row gap-4 mb-8 items-center">
         <Button
           onClick={() => setIsRunning(!isRunning)}
-          className={isRunning ? "bg-red-600 hover:bg-red-700" : "bg-blue-600 hover:bg-blue-700"}
+          className={isRunning ? "w-full sm:w-auto bg-red-600 hover:bg-red-700" : "w-full sm:w-auto bg-blue-600 hover:bg-blue-700"}
         >
           {isRunning ? "Stop" : "Start"}
         </Button>
-        <Button onClick={handleLap} disabled={!isRunning} variant="outline">
+        <Button onClick={handleLap} disabled={!isRunning} variant="outline" className="w-full sm:w-auto">
           Lap
         </Button>
-        <Button onClick={handleReset} variant="destructive">
+        <Button onClick={handleReset} variant="destructive" className="w-full sm:w-auto">
           Reset
         </Button>
       </div>

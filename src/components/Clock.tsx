@@ -13,7 +13,7 @@ export const Clock = () => {
 
   return (
     <div className="flex flex-col items-center justify-center min-h-[300px] bg-clock-background rounded-lg shadow-lg p-8">
-      <div className="text-7xl font-inter font-bold text-clock-display">
+      <div className="text-4xl sm:text-7xl font-inter font-bold text-clock-display text-center">
         {time.toLocaleTimeString("en-US", {
           hour12: true,
           hour: "2-digit",
@@ -21,7 +21,7 @@ export const Clock = () => {
           second: "2-digit",
         })}
       </div>
-      <div className="text-xl text-gray-600 mt-4">
+      <div className="text-base sm:text-xl text-gray-600 mt-4 text-center">
         {time.toLocaleDateString("en-US", {
           weekday: "long",
           year: "numeric",
